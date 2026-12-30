@@ -1,0 +1,15 @@
+name: Release rehearsal
+
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    environment: lab-release
+    timeout-minutes: 3
+
+    steps:
+      - name: Show reviewed revision
+        run: echo "Dry run only - $GITHUB_SHA"
