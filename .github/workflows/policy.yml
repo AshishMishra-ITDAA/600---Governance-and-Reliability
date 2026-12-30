@@ -1,0 +1,19 @@
+name: Policy validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  policy-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify review mode
+        run: |
+          printf 'mode=review\n' | diff -u - policy.txt
